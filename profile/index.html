@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - SITTA UT</title>
+    <link rel="icon" type="image/png" href="../assets/img/ut-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-top">
+                <div class="header-top-inner">
+                    <a href="/dashboard/" class="header-brand">
+                        <div class="brand-logo">
+                            <img src="../assets/img/ut-logo.png" alt="Logo UT">
+                        </div>
+                        <div class="brand-text">
+                            <h1>SITTA</h1>
+                            <p>Universitas Terbuka</p>
+                        </div>
+                    </a>
+                    <div class="user-info">
+                        <div class="user-profile" id="userProfileBtn">
+                            <div class="user-avatar" id="userAvatar"></div>
+                        <span id="userName"></span>
+                        </div>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-name" id="dropdownName"></div>
+                                <div class="profile-dropdown-role" id="dropdownRole"></div>
+                            </div>
+                            <ul class="profile-dropdown-menu">
+                                <li><a href="/profile/"><i class="fas fa-user"></i> Profile Saya</a></li>
+                                <!-- <li><a href="#"><i class="fas fa-cog"></i> Pengaturan</a></li> -->
+                                <li class="profile-dropdown-divider"></li>
+                                <li><button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar">
+                <div class="navbar-inner">
+                    <button class="hamburger-menu" id="hamburgerMenu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li class="nav-item">
+                            <a href="/bahan-ajar/" class="nav-link">Informasi Bahan Ajar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/tracking/" class="nav-link">Tracking Pengiriman</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link">Laporan</button>
+                            <ul class="dropdown-menu">
+                                <li><a href="#">Monitoring Progress DO Bahan Ajar</a></li>
+                                <li><a href="#">Rekap Bahan Ajar</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">Histori Transaksi Bahan Ajar</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="page-title">
+                <h2>Profile Saya</h2>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large" id="profileAvatar"></div>
+                        <div class="profile-header-info">
+                            <h2 id="profileName"></h2>
+                            <p id="profileEmail"></p>
+                            <span class="profile-badge" id="profileRole"></span>
+                        </div>
+                    </div>
+
+                    <div class="profile-body">
+                        <div class="profile-section">
+                            <h3>Informasi Akun</h3>
+                            <div class="profile-info-grid">
+                                <div class="profile-info-item">
+                                    <span class="profile-info-label">ID User</span>
+                                    <span class="profile-info-value" id="profileId"></span>
+                                </div>
+                                <div class="profile-info-item">
+                                    <span class="profile-info-label">Role</span>
+                                    <span class="profile-info-value" id="profileRole"></span>
+                                </div>
+                                <div class="profile-info-item">
+                                    <span class="profile-info-label">Lokasi</span>
+                                    <span class="profile-info-value" id="profileLokasi"></span>
+                                </div>
+                                <div class="profile-info-item">
+                                    <span class="profile-info-label">Email</span>
+                                    <span class="profile-info-value" id="profileEmail"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-actions">
+                            <button id="editProfileBtn" class="btn-submit"><i class="fas fa-edit"></i> Edit Profile</button>
+                            <button id="changePasswordBtn" class="btn-reset"><i class="fas fa-lock"></i> Ubah Password</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="editModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" id="closeEditModal">&times;</span>
+                    <h2>Edit Profile</h2>
+                    <form id="editProfileForm">
+                        <div class="form-group">
+                            <label for="editNama" class="required">Nama Lengkap</label>
+                            <input type="text" id="editNama" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editEmail" class="required">Email</label>
+                            <input type="email" id="editEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editRole" class="required">Role</label>
+                            <select id="editRole" required>
+                                <option value="UPBJJ-UT">UPBJJ-UT</option>
+                                <option value="Puslaba">Puslaba</option>
+                                <option value="Fakultas">Fakultas</option>
+                                <option value="Administrator">Administrator</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editLokasi" class="required">Lokasi</label>
+                            <input type="text" id="editLokasi" required>
+                        </div>
+                        <button type="submit" class="btn-submit">Simpan Perubahan</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/custom-alert.js"></script>
+    <script src="../assets/js/profile.js"></script>
+</body>
+</html>

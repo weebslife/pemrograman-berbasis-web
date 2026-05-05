@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informasi Stok Bahan Ajar - SITTA UT</title>
+    <link rel="icon" type="image/png" href="../assets/img/ut-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-top">
+                <div class="header-top-inner">
+                    <a href="/dashboard/" class="header-brand">
+                        <div class="brand-logo">
+                            <img src="../assets/img/ut-logo.png" alt="Logo UT">
+                        </div>
+                        <div class="brand-text">
+                            <h1>SITTA</h1>
+                            <p>Universitas Terbuka</p>
+                        </div>
+                    </a>
+                    <div class="user-info">
+                        <div class="user-profile" id="userProfileBtn">
+                            <div class="user-avatar" id="userAvatar"></div>
+                            <span id="userName"></span>
+                        </div>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-name" id="dropdownName"></div>
+                                <div class="profile-dropdown-role" id="dropdownRole"></div>
+                            </div>
+                            <ul class="profile-dropdown-menu">
+                                <li><a href="/profile/"><i class="fas fa-user"></i> Profile Saya</a></li>
+                                <!-- <li><a href="#"><i class="fas fa-cog"></i> Pengaturan</a></li> -->
+                                <li class="profile-dropdown-divider"></li>
+                                <li><button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar">
+                <div class="navbar-inner">
+                    <button class="hamburger-menu" id="hamburgerMenu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li class="nav-item active">
+                            <a href="/bahan-ajar/" class="nav-link">Informasi Bahan Ajar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/tracking/" class="nav-link">Tracking Pengiriman</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link">Laporan</button>
+                            <ul class="dropdown-menu">
+                                <li><a href="#">Monitoring Progress DO Bahan Ajar</a></li>
+                                <li><a href="#">Rekap Bahan Ajar</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">Histori Transaksi Bahan Ajar</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="page-title">
+                <h2>Informasi Stok Bahan Ajar</h2>
+                <div class="page-actions">
+                    <button id="tambahBtn" class="btn-submit"><i class="fas fa-plus"></i> Tambah Bahan Ajar</button>
+                    <button id="resetBtn" class="btn-reset"><i class="fas fa-sync-alt"></i> Reset Data</button>
+                </div>
+            </div>
+
+            <div class="stok-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-box"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-label">Total Bahan Ajar</div>
+                        <div class="stat-value" id="totalBahanAjar">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-warehouse"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-label">Total Stok</div>
+                        <div class="stat-value" id="totalStok">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-plus-circle"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-label">Data Custom</div>
+                        <div class="stat-value" id="totalCustom">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stok-grid" id="stokGrid"></div>
+
+            <div id="tambahModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" id="closeModal">&times;</span>
+                    <h2>Tambah Bahan Ajar Baru</h2>
+                    <form id="tambahForm">
+                        <div class="form-group">
+                            <label for="kodeLokasi" class="required">Kode Lokasi</label>
+                            <input type="text" id="kodeLokasi" required placeholder="Contoh: 0JKT01">
+                        </div>
+                        <div class="form-group">
+                            <label for="kodeBarang" class="required">Kode Barang</label>
+                            <input type="text" id="kodeBarang" required placeholder="Contoh: EKMA4216">
+                        </div>
+                        <div class="form-group">
+                            <label for="namaBarang" class="required">Nama Barang</label>
+                            <input type="text" id="namaBarang" required placeholder="Nama bahan ajar">
+                        </div>
+                        <div class="form-group">
+                            <label for="jenisBarang" class="required">Jenis Barang</label>
+                            <select id="jenisBarang" required>
+                                <option value="">Pilih Jenis</option>
+                                <option value="BMP">BMP</option>
+                                <option value="Modul">Modul</option>
+                                <option value="Buku">Buku</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="edisi" class="required">Edisi</label>
+                            <input type="text" id="edisi" required placeholder="Contoh: 1">
+                        </div>
+                        <div class="form-group">
+                            <label for="stok" class="required">Stok</label>
+                            <input type="number" id="stok" required placeholder="Jumlah stok">
+                        </div>
+                        <div class="form-group">
+                            <label for="cover">Cover Image (opsional)</label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="coverFile" accept="image/*" class="file-input">
+                                <label for="coverFile" class="file-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span id="fileName">Pilih gambar atau drag & drop</span>
+                                </label>
+                                <div id="imagePreview" class="image-preview"></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-submit">Simpan</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/custom-alert.js"></script>
+    <script src="../assets/js/bahan-ajar.js"></script>
+</body>
+</html>

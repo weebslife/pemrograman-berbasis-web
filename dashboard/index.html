@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SITTA UT</title>
+    <link rel="icon" type="image/png" href="../assets/img/ut-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-top">
+                <div class="header-top-inner">
+                    <a href="/dashboard/" class="header-brand">
+                        <div class="brand-logo">
+                            <img src="../assets/img/ut-logo.png" alt="Logo UT">
+                        </div>
+                        <div class="brand-text">
+                            <h1>SITTA</h1>
+                            <p>Universitas Terbuka</p>
+                        </div>
+                    </a>
+                    <div class="user-info">
+                        <div class="user-profile" id="userProfileBtn">
+                            <div class="user-avatar" id="userAvatar"></div>
+                            <span id="userName"></span>
+                        </div>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-name" id="dropdownName"></div>
+                                <div class="profile-dropdown-role" id="dropdownRole"></div>
+                            </div>
+                            <ul class="profile-dropdown-menu">
+                                <li><a href="/profile/"><i class="fas fa-user"></i> Profile Saya</a></li>
+                                <!-- <li><a href="#"><i class="fas fa-cog"></i> Pengaturan</a></li> -->
+                                <li class="profile-dropdown-divider"></li>
+                                <li><button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar">
+                <div class="navbar-inner">
+                    <button class="hamburger-menu" id="hamburgerMenu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li class="nav-item">
+                            <a href="/bahan-ajar/" class="nav-link">Informasi Bahan Ajar</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="/tracking/" class="nav-link">Tracking Pengiriman</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link">Laporan</button>
+                            <ul class="dropdown-menu">
+                                <li><a href="#">Monitoring Progress DO Bahan Ajar</a></li>
+                                <li><a href="#">Rekap Bahan Ajar</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">Histori Transaksi Bahan Ajar</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="greeting-section">
+                <h2 id="greeting"></h2>
+                <p id="userRole"></p>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-card" onclick="window.location.href='/bahan-ajar/'">
+                    <div class="menu-icon"><i class="fas fa-book"></i></div>
+                    <h3>Informasi Bahan Ajar</h3>
+                    <p>Lihat stok dan informasi bahan ajar</p>
+                </div>
+
+                <div class="menu-card" onclick="window.location.href='/tracking/'">
+                    <div class="menu-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h3>Tracking Pengiriman</h3>
+                    <p>Lacak status pengiriman bahan ajar</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Monitoring Progress DO</h3>
+                    <p>Monitoring progress delivery order</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon"><i class="fas fa-file-alt"></i></div>
+                    <h3>Rekap Bahan Ajar</h3>
+                    <p>Rekap data bahan ajar</p>
+                </div>
+
+                <div class="menu-card">
+                    <div class="menu-icon"><i class="fas fa-history"></i></div>
+                    <h3>Histori Transaksi</h3>
+                    <p>Riwayat transaksi bahan ajar</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/custom-alert.js"></script>
+    <script src="../assets/js/dashboard.js"></script>
+</body>
+</html>

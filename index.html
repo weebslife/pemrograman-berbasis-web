@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SITTA UT</title>
+    <link rel="icon" type="image/png" href="assets/img/ut-logo.png">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <img src="assets/img/ut-logo.png" alt="Logo UT">
+            </div>
+            <h1>SITTA - Universitas Terbuka</h1>
+            <h2>Sistem Informasi Bahan Ajar</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email" class="required">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Masukkan email Anda">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="required">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Masukkan password Anda">
+                </div>
+                
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+            
+            <div class="login-links">
+                <a href="#" id="lupaPasswordBtn">Lupa Password?</a>
+                <a href="#" id="daftarBtn">Daftar</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="lupaPasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="lupaPasswordModal">&times;</span>
+            <h2>Lupa Password</h2>
+            <form id="lupaPasswordForm">
+                <div class="form-group">
+                    <label for="emailReset" class="required">Email</label>
+                    <input type="email" id="emailReset" required placeholder="Masukkan email terdaftar">
+                </div>
+                <button type="submit" class="btn-submit">Kirim Link Reset</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="daftarModal" class="modal">
+        <div class="modal-content">
+            <span class="close" data-modal="daftarModal">&times;</span>
+            <h2>Daftar Akun Baru</h2>
+            <form id="daftarForm">
+                <div class="form-group">
+                    <label for="namaDaftar" class="required">Nama Lengkap</label>
+                    <input type="text" id="namaDaftar" required placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label for="emailDaftar" class="required">Email</label>
+                    <input type="email" id="emailDaftar" required placeholder="Masukkan email">
+                </div>
+                <div class="form-group">
+                    <label for="passwordDaftar" class="required">Password</label>
+                    <input type="password" id="passwordDaftar" required placeholder="Masukkan password (min. 6 karakter)" minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPasswordDaftar" class="required">Konfirmasi Password</label>
+                    <input type="password" id="confirmPasswordDaftar" required placeholder="Konfirmasi password" minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="roleDaftar" class="required">Role</label>
+                    <select id="roleDaftar" required>
+                        <option value="">Pilih Role</option>
+                        <option value="UPBJJ-UT">UPBJJ-UT</option>
+                        <option value="Puslaba">Puslaba</option>
+                        <option value="Fakultas">Fakultas</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="lokasiDaftar" class="required">Lokasi</label>
+                    <input type="text" id="lokasiDaftar" required placeholder="Masukkan lokasi">
+                </div>
+                <button type="submit" class="btn-submit">Daftar</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/custom-alert.js"></script>
+    <script src="assets/js/login.js"></script>
+</body>
+</html>

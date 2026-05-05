@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Pengiriman - SITTA UT</title>
+    <link rel="icon" type="image/png" href="../assets/img/ut-logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <div class="header-top">
+                <div class="header-top-inner">
+                    <a href="/dashboard/" class="header-brand">
+                        <div class="brand-logo">
+                            <img src="../assets/img/ut-logo.png" alt="Logo UT">
+                        </div>
+                        <div class="brand-text">
+                            <h1>SITTA</h1>
+                            <p>Universitas Terbuka</p>
+                        </div>
+                    </a>
+                    <div class="user-info">
+                        <div class="user-profile" id="userProfileBtn">
+                            <div class="user-avatar" id="userAvatar"></div>
+                            <span id="userName"></span>
+                        </div>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="profile-dropdown-name" id="dropdownName"></div>
+                                <div class="profile-dropdown-role" id="dropdownRole"></div>
+                            </div>
+                            <ul class="profile-dropdown-menu">
+                                <li><a href="/profile/"><i class="fas fa-user"></i> Profile Saya</a></li>
+                                <!-- <li><a href="#"><i class="fas fa-cog"></i> Pengaturan</a></li> -->
+                                <li class="profile-dropdown-divider"></li>
+                                <li><button id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <nav class="navbar">
+                <div class="navbar-inner">
+                    <button class="hamburger-menu" id="hamburgerMenu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li class="nav-item">
+                            <a href="/bahan-ajar/" class="nav-link">Informasi Bahan Ajar</a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="/tracking/" class="nav-link">Tracking Pengiriman</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <button class="nav-link">Laporan</button>
+                            <ul class="dropdown-menu">
+                                <li><a href="#">Monitoring Progress DO Bahan Ajar</a></li>
+                                <li><a href="#">Rekap Bahan Ajar</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">Histori Transaksi Bahan Ajar</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </header>
+
+        <main class="dashboard-main">
+            <div class="page-title">
+                <h2>Tracking Pengiriman Bahan Ajar</h2>
+            </div>
+
+            <div class="tracking-search">
+                <div class="form-group">
+                    <label for="nomorDO" class="required">Nomor Delivery Order</label>
+                    <input type="text" id="nomorDO" placeholder="Masukkan nomor DO (contoh: 2023001234)" required>
+                </div>
+                <button id="cariBtn" class="btn-submit">Cari</button>
+            </div>
+
+            <div id="trackingResult" class="tracking-result" style="display: none;">
+                <div class="tracking-info">
+                    <h3>Informasi Pengiriman</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Nomor DO:</span>
+                            <span id="resultNomorDO"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Nama Penerima:</span>
+                            <span id="resultNama"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Ekspedisi:</span>
+                            <span id="resultEkspedisi"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Tanggal Kirim:</span>
+                            <span id="resultTanggal"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Jenis Paket:</span>
+                            <span id="resultPaket"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Total Pembayaran:</span>
+                            <span id="resultTotal"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tracking-status">
+                    <h3>Status Pengiriman</h3>
+                    <div class="status-badge" id="statusBadge"></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <div class="tracking-timeline">
+                    <h3>Riwayat Perjalanan</h3>
+                    <div id="timelineList" class="timeline-list"></div>
+                </div>
+            </div>
+
+            <div id="notFound" class="not-found" style="display: none;">
+                <p><i class="fas fa-exclamation-circle"></i> Data pengiriman dengan nomor DO tersebut tidak ditemukan.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="../assets/js/data.js"></script>
+    <script src="../assets/js/custom-alert.js"></script>
+    <script src="../assets/js/tracking.js"></script>
+</body>
+</html>

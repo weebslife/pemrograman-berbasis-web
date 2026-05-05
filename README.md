@@ -347,7 +347,8 @@ Jika ada pertanyaan atau masalah:
 
 - **GitHub:** [https://github.com/weebslife](https://github.com/weebslife)
 - **Email:** shobirinadin@gmail.com
-- **Repository:** [Pemrograman Berbasis Web](https://github.com/weebslife/pemrograman-berbasis-web)
+- **Instagram:** [@adin_shobirin](https://instagram.com/adin_shobirin)
+- **Repository:** [SITTA Project](https://github.com/weebslife/sitta-ut)
 
 ---
 
